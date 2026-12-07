@@ -1,0 +1,90 @@
+/* 3D 场景上的关节标注和末端手柄由屏幕投影定位，CSS 管理文字和指针交互。 */
+.robot-joint-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-bottom: 1px solid #8c78ee;
+  border-radius: 4px;
+  background: #f4f1ffb8;
+  padding: 4px 7px;
+  color: #392770;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.robot-joint-label::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  bottom: 0;
+  width: 18px;
+  border-bottom: 1px solid #8c78ee;
+}
+
+button.robot-joint-label {
+  z-index: 1;
+  min-width: 24px;
+  min-height: 24px;
+  border: 1px solid #8c78ee;
+  background: #f4f1ff;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.robot-scene[data-joint-drag="enabled"] button.robot-joint-label {
+  cursor: grab;
+}
+
+button.robot-joint-label:hover,
+button.robot-joint-label:focus-visible {
+  background: #e6ddff;
+}
+
+.robot-endpoint-handle,
+.robot-endpoint-goal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  border-radius: 999px;
+}
+
+.robot-endpoint-handle {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.robot-endpoint-handle:focus-visible {
+  outline: 2px solid #a35311;
+  outline-offset: 2px;
+}
+
+/* 手柄由控制许可决定可用性，禁用状态同时用于键盘和鼠标交互。 */
+.robot-endpoint-handle[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+.robot-endpoint-goal {
+  width: 17px;
+  height: 17px;
+  border: 2px dashed #c15a14;
+  pointer-events: none;
+}
+
+.robot-endpoint-goal[data-out-of-range] {
+  border-color: #b72533;
+  background: #ffdee8;
+}
+
+.robot-scene[data-dragging-joint] .robot-endpoint-handle,
+.robot-scene[data-dragging-joint],
+.robot-scene[data-dragging-joint][data-joint-drag] button.robot-joint-label {
+  cursor: grabbing;
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Modular Robots IMU
+
+[Service]
+WorkingDirectory=%h/Modular_robots_public/IMU
+ExecStart=/bin/bash -ec 'source /opt/ros/humble/setup.bash && source install/setup.bash && exec ros2 launch ./manual_test/manual_test.launch.py'
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

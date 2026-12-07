@@ -1,0 +1,12 @@
+/* 按基础样式、应用布局、共享组件、页面样式和公共断点依次加载。 */
+@import "@fontsource-variable/inter";
+@import "./styles/base.css";
+@import "./styles/layout.css";
+@import "./styles/components.css";
+@import "./pages/workbench/workbench.css";
+@import "./pages/recognition/recognition.css";
+@import "./pages/twin/twin.css";
+@import "./pages/data-replay/data-replay.css";
+@import "./pages/assets/assets.css";
+@import "./pages/assets/training-deployment.css";
+@import "./styles/responsive.css";

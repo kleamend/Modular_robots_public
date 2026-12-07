@@ -1,0 +1,796 @@
+.page-recognition .page-title {
+  justify-content: flex-start;
+  column-gap: clamp(12px, 3vw, 44px);
+}
+
+/* 在线设备与识别候选分别显示，已保存构型在有档案时展示。 */
+.recognition-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  padding: 11px 9px;
+  margin-bottom: 16px;
+  border: 1px solid #d7d0ff;
+  border-radius: 25px;
+  background: #ffffff66;
+  box-shadow: 0 2px 5px #5543ff05;
+}
+.recognition-status-group {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 2px clamp(9px, 1.3vw, 19px);
+}
+.recognition-status-group + .recognition-status-group {
+  border-left: 1px solid #c2baff;
+}
+.recognition-status-label,
+.recognition-status-values,
+.recognition-status-values span {
+  display: flex;
+  align-items: center;
+  color: #24205c;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.recognition-status-label {
+  gap: 7px;
+  font-size: 13px;
+}
+.recognition-status-values {
+  flex-wrap: wrap;
+  gap: clamp(6px, 1vw, 16px);
+}
+.recognition-status-values span {
+  gap: 5px;
+  font-size: 12px;
+}
+.recognition-status svg {
+  width: 21px;
+  height: 21px;
+  color: #5937ff;
+}
+.recognition-status b {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.recognition-workspace {
+  --recognition-side-width: clamp(280px, 28vw, 360px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--recognition-side-width);
+  gap: 16px;
+  align-items: start;
+}
+.recognition-preview,
+.recognition-binding,
+.project-vision,
+.project-step-export {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+.recognition-camera-preview,
+.recognition-binding {
+  align-self: stretch;
+  align-content: start;
+}
+.recognition-preview .panel-heading,
+.recognition-workspace .recognition-binding .panel-heading {
+  min-height: 44px;
+  padding-bottom: 9px;
+  margin-bottom: 0;
+}
+.recognition-preview-toolbar,
+.recognition-preview-body {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 12px;
+}
+.recognition-preview-toolbar {
+  gap: 8px;
+}
+.recognition-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.recognition-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.recognition-preview-toolbar .button {
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.recognition-inference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #524871;
+  font-size: 13px;
+}
+.recognition-image-name {
+  align-self: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+/* 同一相机容器支持页面内取流和浏览器全屏。视频适配由嵌套画面规则处理。 */
+.camera-view {
+  justify-self: center;
+  width: min(100%, 1120px, 104dvh);
+  overflow: hidden;
+  border: 1px solid #d5d0eb;
+  border-radius: 12px;
+  background: #241c31;
+}
+.camera-view:fullscreen {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.camera-stream {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 16 / 9;
+  display: block;
+}
+.camera-stream[hidden] {
+  display: none;
+}
+.camera-view:fullscreen > .recognition-photo {
+  width: max-content;
+  max-width: 100%;
+}
+.camera-view:fullscreen .camera-stream {
+  width: auto;
+  max-width: 100vw;
+  max-height: 100dvh;
+  object-fit: contain;
+}
+.camera-preview-empty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 16px;
+  background: #241c31;
+  color: #f2ecff;
+  text-align: center;
+}
+.recognition-camera-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #524871;
+  font-size: 12px;
+}
+.recognition-camera-tools button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 5px;
+  background: #f7f5ff;
+  color: #5137bc;
+}
+.recognition-detail .panel-heading {
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+}
+.recognition-detail .panel-heading h2 {
+  font-size: 18px;
+}
+.recognition-detail .pill {
+  font-size: 11px;
+  padding: 3px 8px;
+}
+.recognized-modules > button {
+  width: 100%;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 12px;
+  color: #67608a;
+  text-align: left;
+}
+.recognition-empty {
+  color: #5f577d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.recognition-assembly-scene {
+  height: 180px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 50% 25%, #fff, #eeebff);
+}
+.recognized-assembly-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.recognized-assembly-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.recognized-assembly-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.recognized-assembly-labels span {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 2px 6px;
+  border: 1px solid #c8b9ff;
+  border-radius: 10px;
+  background: #f7f3ff;
+  color: #392377;
+  font-size: 12px;
+  font-weight: 700;
+}
+.recognized-assembly-canvas p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  color: #625b84;
+  font-size: 12px;
+}
+.recognized-modules > button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.recognized-modules > button:not(:disabled):hover,
+.recognized-modules > button[aria-pressed="true"] {
+  background: #ede9ff;
+  border-color: #c1b4ff;
+}
+.recognized-modules strong {
+  color: #292366;
+}
+.recognized-modules span {
+  min-width: 0;
+  border-left: 1px solid #d6d1f1;
+  padding-left: 10px;
+  font-size: 11px;
+}
+.module-binding-id {
+  margin-left: auto;
+  color: #5038c0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.connection-rows {
+  max-height: 155px;
+  overflow: auto;
+}
+.connection-rows > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 2px;
+  font-size: 12px;
+  border-bottom: 1px solid #e2def7;
+}
+.connection-rows svg {
+  color: #6549ff;
+}
+.connection-rows > div > span {
+  margin-left: auto;
+  color: #84779b;
+  font-size: 11px;
+}
+.binding-field {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 650;
+}
+.binding-field input {
+  width: 72px;
+  min-height: 32px;
+  padding: 5px 8px;
+}
+.binding-field input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+.binding-help {
+  margin-top: 6px;
+  color: #67608a;
+  font-size: 12px;
+}
+.binding-field:has(input[aria-invalid="true"]) + .binding-help {
+  color: #b42318;
+}
+.binding-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.binding-actions .button {
+  font-size: 12px;
+  padding: 6px 10px;
+  min-height: 36px;
+  border-radius: 7px;
+  gap: 4px;
+}
+.assembly-mismatch-dialog {
+  width: min(100% - 32px, 760px);
+}
+.assembly-mismatch-dialog header {
+  margin-bottom: 10px;
+}
+.assembly-mismatch-dialog footer {
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.assembly-rebuild {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.assembly-rebuild p,
+.assembly-rebuild details {
+  color: #67608a;
+  font-size: 13px;
+}
+.assembly-rebuild-scene {
+  position: relative;
+  height: clamp(200px, 44dvh, 400px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 25%, #fff, #eeebff);
+}
+.assembly-rebuild-scene > p {
+  padding: 14px;
+}
+.assembly-rebuild details ol {
+  margin: 8px 0 0;
+  padding-left: 1.6em;
+  line-height: 1.8;
+}
+
+.project-step-export {
+  margin-top: 10px;
+}
+.vision-export-format {
+  display: grid;
+  gap: 8px;
+}
+.vision-export-format + .vision-export-format {
+  padding-top: 12px;
+  border-top: 1px solid #ded7fa;
+}
+.vision-export-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vision-export-heading h3 {
+  font-size: 14px;
+}
+.vision-export-heading .button {
+  min-height: 34px;
+  padding: 5px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.vision-export-hint {
+  color: #5f577d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.vision-downloads {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.vision-downloads .button {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.vision-history, .vision-downloads label, .vision-stage-select {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: #514a78;
+}
+.vision-history select, .vision-downloads select, .vision-stage-select select {
+  min-height: 34px;
+  padding: 4px 7px;
+}
+.vision-history,
+.vision-history select {
+  max-width: 100%;
+}
+.vision-stage-select {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.vision-stage-select select {
+  width: 120px;
+  background-color: #f7f5ff;
+  color: #3a287f;
+  font-weight: 600;
+}
+.vision-view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vision-view-switch button {
+  min-height: 30px;
+  padding: 4px 8px;
+  background: #ffffffa6;
+  font-size: 12px;
+}
+.vision-view-switch button[aria-pressed="true"] {
+  border-color: #8c76ee;
+  background: #e6e0ff;
+  color: #351c99;
+  font-weight: 700;
+}
+.vision-image-frame {
+  border: 1px solid #dcd6f9;
+  background: #17142a;
+}
+.vision-image-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.recognition-diagnostics {
+  grid-column: 1 / -1;
+  margin-block-start: 12px;
+}
+.recognition-diagnostics > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #11105f;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 700;
+}
+.recognition-diagnostics > summary svg {
+  color: #4b2eff;
+}
+.recognition-diagnostics > summary svg:last-child {
+  margin-inline-start: auto;
+}
+.recognition-diagnostics[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+.recognition-diagnostics[open] > summary {
+  margin-bottom: 12px;
+}
+.recognition-diagnostics > .vision-structure + .vision-structure {
+  margin-top: 12px;
+}
+.vision-stage-panels {
+  display: grid;
+  /* 双图列宽与各自的宽高比成正比，共用一个实际显示高度。 */
+  grid-template-columns: var(--vision-stage-columns, minmax(0, 1fr) var(--recognition-side-width));
+  align-items: start;
+  gap: 10px 16px;
+}
+.vision-stage-panels img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.vision-stage-panels a {
+  grid-column: 1 / -1;
+  justify-self: start;
+  color: #5137bc;
+  font-size: 12px;
+}
+.recognition-binding .recognized-modules {
+  max-height: min(34vh, 300px);
+  overflow: auto;
+}
+.recognition-binding-model {
+  font-size: 13px;
+  color: #514a78;
+}
+.recognition-binding-model .recognition-assembly-scene {
+  margin: 8px 0 0;
+}
+.recognition-binding-model summary {
+  cursor: pointer;
+}
+.vision-step-frame {
+  background: radial-gradient(ellipse at 45% 30%, #fff, #ebe6fb);
+}
+.vision-geometry-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.vision-geometry-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+}
+.vision-geometry-preview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.vision-geometry-stage > .vision-placeholder {
+  position: absolute;
+  inset: 0;
+}
+.vision-geometry-preview--urdf {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  align-items: stretch;
+  flex-direction: column;
+}
+.vision-geometry-preview--urdf .vision-geometry-stage {
+  min-height: 220px;
+}
+.vision-urdf-joints {
+  display: flex;
+  flex: 0 0 min(280px, 38%);
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  background: #f7f6ff;
+}
+.vision-urdf-joints-heading,
+.vision-urdf-joint-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vision-urdf-joints-heading {
+  color: var(--indigo);
+  font-size: 13px;
+}
+.vision-urdf-joints-heading span,
+.vision-urdf-joint-control small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.vision-urdf-joint-list {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.vision-urdf-joint-control {
+  display: grid;
+  gap: 5px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+}
+.vision-urdf-joint-label {
+  color: var(--indigo);
+  font-size: 12px;
+  font-weight: 650;
+}
+.vision-urdf-joint-label label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vision-urdf-joint-label output {
+  flex: none;
+  color: #7148d3;
+  font-variant-numeric: tabular-nums;
+}
+.vision-urdf-joint-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+}
+.vision-urdf-joint-control small {
+  line-height: 1.4;
+}
+.vision-urdf-joints-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.vision-placeholder {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  min-height: 112px;
+  padding: 16px;
+  color: #625b84;
+  font-size: 13px;
+  text-align: center;
+}
+.vision-image-frame .vision-placeholder {
+  position: absolute;
+  inset: 0;
+  color: #e0dbf2;
+}
+.vision-step-frame .vision-placeholder {
+  color: #514a78;
+}
+@media (max-width: 760px) {
+  .vision-geometry-preview--urdf .vision-geometry-stage {
+    min-height: 240px;
+    flex: 1 1 240px;
+  }
+  .vision-urdf-joints {
+    flex: 0 1 220px;
+    max-height: 280px;
+  }
+}
+.vision-job-progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px 8px;
+  color: #524871;
+  font-size: 12px;
+}
+.vision-job-progress span {
+  grid-column: 1 / -1;
+}
+.vision-job-progress progress {
+  width: 100%;
+  accent-color: #7148d3;
+}
+.vision-error {
+  color: #9c2924;
+  font-size: 12px;
+}
+.vision-structure, .vision-downloads {
+  color: #514a78;
+  font-size: 12px;
+}
+.vision-structure summary {
+  cursor: pointer;
+  line-height: 1.4;
+}
+.vision-structure ul {
+  margin: 5px 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+@media (max-width: 1120px) {
+  .recognition-status {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .recognition-status-group {
+    padding: 6px 13px;
+  }
+  .recognition-status-group:nth-child(3) {
+    border-left: 0;
+  }
+  .recognition-status-group:nth-child(n + 3) {
+    border-top: 1px solid #ded7fa;
+    margin-top: 4px;
+  }
+  .recognition-preview .panel-heading h2 {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .vision-stage-select select {
+    width: 106px;
+  }
+}
+@media (max-width: 1000px) {
+  .recognition-workspace, .vision-stage-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recognition-diagnostics {
+    margin-block-start: 6px;
+  }
+}
+@media (max-width: 530px) {
+  .recognition-status {
+    grid-template-columns: 1fr;
+    padding: 5px 9px;
+    border-radius: 18px;
+  }
+  .recognition-status-group {
+    grid-template-columns: minmax(79px, auto) minmax(0, 1fr);
+    align-items: center;
+    padding: 8px 3px;
+    gap: 5px;
+  }
+  .recognition-status-group + .recognition-status-group {
+    border-left: 0;
+    border-top: 1px solid #ded7fa;
+    margin-top: 0;
+  }
+  .recognition-status-values {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .recognition-status-label,
+  .recognition-status-values span {
+    font-size: 11px;
+  }
+  .recognition-status-values span {
+    gap: 3px;
+  }
+  .recognition-status svg {
+    width: 17px;
+    height: 17px;
+  }
+  .recognition-status b {
+    font-size: 16px;
+  }
+}
+.recognition-photo {
+  position: relative;
+}
+
+.recognition-photo-detection {
+  position: absolute;
+  border: 2px solid #9dc7ff;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 12px;
+  pointer-events: none;
+}
+.recognition-photo-detection span {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: #211747e6;
+}
+.binding-step-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block: 8px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.binding-step-target select {
+  width: auto;
+  min-height: 32px;
+}

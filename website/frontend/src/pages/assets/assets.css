@@ -1,0 +1,484 @@
+.asset-workspace {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+  gap: 14px;
+  align-items: start;
+}
+.asset-versions {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 13px;
+}
+.asset-versions .panel-heading {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 3px;
+}
+.asset-model-description {
+  font-size: 12px;
+  color: #74618e;
+  line-height: 1.9;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #dcd3f7;
+}
+.version-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 17px 0;
+}
+.version-list-heading h3 {
+  font-size: 16px;
+}
+.version-list-heading small {
+  font-weight: 400;
+  font-size: 11px;
+  color: #817092;
+  margin-left: 8px;
+}
+.version-list-heading .button {
+  font-size: 11px;
+  padding: 5px 8px;
+  gap: 4px;
+}
+/* 版本列表独立滚动。选中的版本在旁边显示依赖、校验与激活操作。 */
+.asset-version-list {
+  display: grid;
+  gap: 10px;
+  max-height: 283px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.asset-version-list > button {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  text-align: left;
+  border: 1px solid #e1daf8;
+  border-radius: 14px;
+  background: #ffffff44;
+  padding: 14px 12px;
+  min-height: 124px;
+  color: #221268;
+}
+.asset-version-list > button.selected {
+  border-color: #8c71ff;
+  background: #e9e2ff99;
+}
+.version-radio {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #8678ae;
+  flex-shrink: 0;
+  margin-top: 16px;
+  border-radius: 50%;
+}
+.selected .version-radio {
+  border: 2px solid #5c37ff;
+  box-shadow: inset 0 0 0 2px #fff;
+  background: #6342ff;
+}
+.asset-version-list strong {
+  font-size: 19px;
+  margin-right: 12px;
+}
+.asset-version-list .pill {
+  font-size: 10px;
+  padding: 3px 8px;
+}
+.asset-version-list small {
+  display: block;
+  font-size: 11px;
+  color: #75628b;
+  margin: 6px 0 0;
+}
+.asset-version-list p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+.asset-lineage {
+  margin: 21px 0 auto;
+}
+.asset-lineage h3 {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+.asset-lineage > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+.asset-lineage > div > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+.asset-lineage button {
+  border: 1px solid #bdb0d4;
+  border-radius: 10px;
+  background: #ffffff44;
+  padding: 8px 7px;
+  color: #493576;
+  flex: 1;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.asset-lineage button.current {
+  background: #e3f7df;
+  border-color: #8bd17f;
+  color: #278e26;
+}
+.asset-lineage button.candidate {
+  background: #e9e1ff;
+  border-color: #8f72fb;
+  color: #4932bd;
+}
+.asset-lineage button small {
+  display: block;
+  font-size: 10px;
+  margin-top: 3px;
+}
+.asset-lineage > small {
+  display: block;
+  font-size: 10px;
+  color: #9b8ca9;
+  margin: 12px 0 20px;
+}
+.asset-detail {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.asset-detail .panel-heading h2 {
+  font-size: 18px;
+}
+.asset-detail-intro {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.asset-preview {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 9%, white);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+}
+.asset-detail-intro h3 {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.asset-detail-intro p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #6c5c84;
+  margin-top: 5px;
+}
+.manifest-rows > div {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #dfd7f4;
+  min-height: 37px;
+  gap: 10px;
+  font-size: 12px;
+}
+.manifest-rows dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #574472;
+  width: 108px;
+  flex-shrink: 0;
+}
+.manifest-rows dt svg {
+  color: #5534ff;
+  flex-shrink: 0;
+}
+.manifest-rows dd {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  flex: 1;
+}
+.manifest-rows dd .pill {
+  font-size: 10px;
+  padding: 3px 8px;
+}
+.manifest-rows dd .text-button {
+  font-size: 10px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-left: auto;
+}
+.manifest-rows dd > small {
+  font-size: 10px;
+}
+.deployment-flow {
+  border-top: 1px solid #ded3f3;
+  margin-top: 12px;
+  padding-top: 13px;
+}
+.deployment-flow h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+.deployment-flow > div {
+  display: flex;
+  justify-content: space-between;
+}
+.deployment-flow > div > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.deployment-flow span {
+  text-align: center;
+  color: #8a7b9c;
+}
+.deployment-flow i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  border: 1px solid #d9d2ef;
+  border-radius: 50%;
+  margin: auto auto 7px;
+  background: #ffffff70;
+  color: #5632ff;
+}
+.deployment-flow .passed {
+  color: #342260;
+}
+.deployment-flow .passed i {
+  color: #24a22c;
+  border-color: #bce4b9;
+  background: #f0fbec;
+}
+.deployment-flow small {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  font-size: 10px;
+}
+.deployment-flow small svg {
+  color: #24ad25;
+}
+.deploy-flow-arrow {
+  color: #7d6c9d;
+}
+.asset-validation-checks {
+  display: flex;
+  gap: 5px 10px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+  font-size: 9px;
+  line-height: 1.7;
+}
+.asset-deploy-actions {
+  border-top: 1px solid #e2d7f3;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  justify-content: space-between;
+  padding-top: 15px;
+  margin-top: auto;
+}
+.asset-deploy-actions > div > small {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.asset-deploy-actions .button {
+  font-size: 13px;
+  padding: 11px 16px;
+  gap: 8px;
+}
+.asset-deploy-actions .pill {
+  font-size: 10px;
+}
+.asset-other-panel {
+  min-height: 570px;
+}
+/* 卡片逐项显示实体模块的缩略图、接口数量和同源 GLB 下载。 */
+.module-library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 14px;
+}
+.module-library-card {
+  min-width: 0;
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid #ded6f3;
+  background: #ffffff50;
+}
+.module-library-card canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 9px;
+  background: #eeebff;
+}
+.module-library-card h3 {
+  margin: 12px 0 6px;
+}
+.module-library-card p,
+.module-library-card > span,
+.module-library-message {
+  color: #61567f;
+  font-size: 14px;
+}
+.module-library-card > span {
+  display: block;
+  margin: 8px 0 12px;
+}
+.module-library-card > a {
+  min-height: 44px;
+}
+.assembly-archive h3 {
+  font-size: 22px;
+  margin: 20px 0;
+}
+.assembly-archive > p {
+  font-size: 14px;
+  color: #7a688d;
+  margin-bottom: 25px;
+}
+.assembly-archive article {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border-bottom: 1px solid #ded5f1;
+}
+.assembly-archive article > svg {
+  color: #663df6;
+}
+.assembly-archive article small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8c7a9c;
+}
+.assembly-archive article .text-link {
+  margin-left: auto;
+}
+.deployment-pointers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+.deployment-pointers article {
+  padding: 25px;
+  border: 1px solid #d7cdf3;
+  border-radius: 15px;
+  background: #f4efff;
+}
+.deployment-pointers article > svg {
+  color: #6539fc;
+}
+.deployment-pointers h3 {
+  margin: 15px 0;
+  font-size: 21px;
+}
+.deployment-pointers article p {
+  margin-bottom: 25px;
+  font-size: 14px;
+  color: #7a678e;
+}
+.deployment-pointers > p {
+  grid-column: 1/-1;
+  font-size: 12px;
+}
+@media (max-width: 1450px) {
+  .asset-workspace {
+    grid-template-columns: 240px 300px minmax(320px, 1fr);
+  }
+  .asset-detail {
+    padding: 15px 13px;
+  }
+  .manifest-rows dt {
+    width: 95px;
+    font-size: 11px;
+    gap: 7px;
+  }
+  .asset-detail-intro {
+    gap: 10px;
+  }
+  .asset-detail-intro h3 {
+    font-size: 15px;
+  }
+  .asset-detail-intro p {
+    font-size: 11px;
+  }
+  .deployment-flow > div > div {
+    gap: 7px;
+  }
+  .deployment-flow small {
+    font-size: 9px;
+  }
+  .deploy-flow-arrow {
+    width: 12px;
+  }
+  .asset-lineage button {
+    font-size: 11px;
+  }
+  .version-list-heading h3 {
+    font-size: 14px;
+  }
+  .version-list-heading small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 1000px) {
+  .asset-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .asset-lineage {
+    margin-top: 25px;
+  }
+  .asset-detail-intro h3 {
+    font-size: 16px;
+  }
+  .asset-detail-intro p {
+    font-size: 11px;
+  }
+  .manifest-rows dd {
+    font-size: 10px;
+  }
+  .asset-deploy-actions {
+    flex-wrap: wrap;
+  }
+  .deployment-pointers {
+    grid-template-columns: 1fr;
+    padding: 5px;
+  }
+  .assembly-archive article {
+    padding: 14px 0;
+    gap: 12px;
+  }
+  .assembly-archive article .text-link {
+    font-size: 11px;
+  }
+  .asset-detail .panel-heading h2 {
+    font-size: 16px;
+  }
+}

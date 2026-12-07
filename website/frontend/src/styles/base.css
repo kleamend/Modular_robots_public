@@ -1,0 +1,102 @@
+/* 全站共用颜色、尺寸、字体和表单基础。页面局部布局从对应样式表覆写。 */
+:root {
+  font-family: "Inter Variable", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #11104f;
+  background: #f1f2ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --blue: #3d21ff;
+  --indigo: #140b93;
+  --orange: #ff6b00;
+  --muted: #68698e;
+  --line: #d9d9ff;
+  --surface: rgba(255, 255, 255, 0.58);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 360px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+input,
+select {
+  background: #ffffff88;
+  color: #171354;
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #8881ff;
+  outline-offset: 3px;
+}
+input[type="range"] {
+  accent-color: #4430ff;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  accent-color: #4733ff;
+}
+button svg,
+a svg {
+  flex-shrink: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+small {
+  font-size: 12px;
+}
+dl,
+dd {
+  margin: 0;
+}
+strong {
+  font-weight: 650;
+}
+button[aria-disabled="true"] {
+  opacity: 0.5;
+}

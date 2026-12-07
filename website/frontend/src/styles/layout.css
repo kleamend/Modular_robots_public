@@ -1,0 +1,471 @@
+/* 工作区外壳只描述侧栏与主区域的占位。全局窄屏切换集中在 responsive.css。 */
+.app-shell {
+  min-height: 100vh;
+}
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 246px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px 18px;
+  color: #fff;
+  background: linear-gradient(155deg, #100782 0%, #1c0ba6 54%, #2a1ec0 100%);
+  overflow: hidden;
+}
+.sidebar:before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 75px;
+  top: 60%;
+  bottom: 12px;
+  background: radial-gradient(#a5a1ff7a 1.2px, transparent 1.5px);
+  background-size: 14px 14px;
+  opacity: 0.7;
+}
+.sidebar:after {
+  content: "";
+  position: absolute;
+  width: 530px;
+  height: 530px;
+  left: -360px;
+  bottom: -270px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 80% 0,
+    #ff6522 2%,
+    #ee5027 14%,
+    #6344c8 45%,
+    #2820a5 66%
+  );
+  box-shadow: 0 -1px 10px #ff8e4566;
+}
+.sidebar > * {
+  position: relative;
+  z-index: 1;
+}
+.brand {
+  --brand-joint-inset: #180b91;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  height: 74px;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+.brand-symbol {
+  display: block;
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+}
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.brand strong {
+  display: block;
+  color: #fff;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.brand small {
+  display: block;
+  color: #d7d3ff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  white-space: nowrap;
+  margin-top: 5px;
+}
+.sidebar-section-label {
+  display: none;
+}
+.sidebar nav {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+.sidebar nav a {
+  height: 51px;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  padding: 0 20px;
+  border-radius: 13px;
+  font-size: 19px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.sidebar nav svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.7;
+}
+.sidebar nav a:hover {
+  background: #ffffff12;
+}
+.sidebar nav a.active {
+  background: linear-gradient(100deg, #ff7300, #eb505f 36%, #4630dc 90%);
+  box-shadow: inset 0 1px 0 #ffffff19;
+}
+.nav-active-dot {
+  display: none;
+}
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px 12px 0;
+  font-size: 11px;
+  color: #d1cbff;
+}
+.sidebar-device {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #ffffff20;
+  padding-top: 14px;
+}
+.sidebar-device strong {
+  font-size: 12px;
+  display: block;
+}
+.sidebar-device small {
+  font-size: 11px;
+  display: block;
+  margin-top: 5px;
+  color: inherit;
+}
+.sidebar-device > .dot {
+  margin-left: auto;
+}
+.sidebar-footer > small {
+  display: block;
+  margin-top: 12px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+.main-shell {
+  margin-left: 246px;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 66% 15%, #e9eaff99 0%, transparent 55%),
+    linear-gradient(120deg, #f5f5ff, #edeeff);
+}
+.main-shell:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 87px;
+  right: 150px;
+  width: 820px;
+  height: 820px;
+  border-radius: 50%;
+  background: linear-gradient(130deg, #cbd0ff55, transparent 55%);
+  pointer-events: none;
+}
+.main-shell:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 92px;
+  right: 32px;
+  width: 290px;
+  height: 84px;
+  background: radial-gradient(#796bff55 1.2px, transparent 1.7px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+/* 顶栏承载工程切换与全局停止入口，宽度变化由公共断点调整。 */
+.topbar {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 0 35px;
+  gap: 20px;
+  color: white;
+  background: linear-gradient(110deg, #1b0fa7 0%, #2828c3 50%, #4b78ff 100%);
+  box-shadow: 0 1px 0 #ffffff30;
+}
+.topbar-context {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-width: 0;
+}
+.topbar-context > i {
+  width: 1px;
+  height: 21px;
+  background: #ffffff4d;
+}
+.header-field {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.header-field select,
+.header-select {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 37px;
+  padding: 6px 12px;
+  border: 1px solid #d1caff66;
+  background: #ffffff08;
+  border-radius: 12px;
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+}
+.header-field select {
+  min-width: 124px;
+}
+.header-field select option {
+  background: #fff;
+  color: #171354;
+}
+.header-project-field,
+.header-open-project {
+  min-width: 0;
+}
+.header-create-project,
+.header-open-project svg {
+  flex-shrink: 0;
+}
+.header-create-project.button.primary {
+  color: #100b32;
+}
+.header-open-project span {
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+.topbar-actions > button {
+  background: none;
+  border: 0;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 550;
+  padding: 0;
+  position: relative;
+  white-space: nowrap;
+}
+.topbar-actions > button + button:before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  height: 21px;
+  border-left: 1px solid #ffffff55;
+}
+.topbar-actions > button b {
+  background: #ff7a16;
+  border-radius: 50%;
+  padding: 2px 5px;
+  font-size: 10px;
+}
+.topbar-actions .stop-button {
+  background: linear-gradient(100deg, #ff4134, #ff5d2c);
+  border-radius: 26px;
+  padding: 10px 16px;
+  gap: 9px;
+}
+.topbar-actions .stop-button:before {
+  display: none;
+}
+/* 工作区的顶部留白由外壳统一负责，各页标题共用同一条起始线。 */
+.main-shell > main {
+  padding: 24px 22px 18px;
+  max-width: 1900px;
+  margin: auto;
+  position: relative;
+  min-height: calc(100vh - 66px);
+}
+.toast,
+.stop-banner {
+  margin: 10px 22px 0;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #f0cfbd;
+  border-radius: 9px;
+  background: #fff0e7;
+  color: #b15a2a;
+  font-size: 13px;
+}
+.toast {
+  position: fixed;
+  z-index: 40;
+  right: 22px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  max-width: min(560px, calc(100vw - 44px));
+  margin: 0;
+  line-height: 1.5;
+  box-shadow: 0 8px 22px #21165b26;
+}
+.toast > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.toast > svg,
+.toast > button {
+  flex-shrink: 0;
+}
+.stop-banner {
+  background: #fff1ef;
+  color: #bc4b40;
+}
+.stop-banner a {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  gap: 22px;
+  color: #514799;
+}
+.loading-screen h1 {
+  font-size: 24px;
+}
+.loading-screen p {
+  font-size: 14px;
+}
+.sheet {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: 430px;
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 95vw;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: #f7f7ff;
+  color: #25205d;
+  box-shadow: -15px 0 60px #19285320;
+}
+.sheet::backdrop {
+  background: #17134c55;
+  backdrop-filter: blur(3px);
+}
+.sheet-content {
+  padding: 25px;
+  min-height: 100%;
+}
+.sheet-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #d8d4fb;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+.sheet-heading h2 {
+  font-size: 19px;
+}
+.agent-intro {
+  padding: 22px;
+  background: #edecff;
+  border: 1px solid #dad6ff;
+  border-radius: 12px;
+}
+.agent-intro > svg {
+  color: #6654ec;
+}
+.agent-intro h3 {
+  font-size: 16px;
+  margin-top: 15px;
+}
+.agent-intro p {
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 12px 0;
+  color: #68648f;
+}
+.sheet-content > .button {
+  margin-top: 18px;
+}
+.diagnostic {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 20px 0;
+  border-bottom: 1px solid #dedcf3;
+}
+.diagnostic > .dot {
+  margin-top: 5px;
+}
+.diagnostic strong {
+  font-size: 14px;
+}
+.diagnostic p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 8px;
+  color: #73708f;
+}
+.sheet-content > .text-link {
+  margin-top: 20px;
+}
+.drawer-job {
+  padding: 20px 0;
+  border-bottom: 1px solid #dedcf3;
+}
+.drawer-job strong {
+  font-size: 14px;
+  margin-right: 12px;
+}
+.drawer-job p {
+  font-size: 12px;
+  color: #81799c;
+  margin: 12px 0;
+}
+.busy-indicator {
+  position: fixed;
+  right: 25px;
+  bottom: 23px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #3022bde8;
+  color: white;
+  font-size: 12px;
+  padding: 11px 17px;
+  border-radius: 9px;
+  z-index: 50;
+}
+.topbar .mobile-menu,
+.sidebar-backdrop {
+  display: none;
+}
