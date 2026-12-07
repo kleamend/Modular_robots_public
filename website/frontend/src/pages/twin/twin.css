@@ -1,0 +1,363 @@
+.twin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 模式按钮只表达当前选择。跟随与目标模式下的动作由 TwinPage 管理。 */
+.twin-modes {
+  grid-area: modes;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.twin-modes button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 10px 15px;
+  border: 1px solid #dfd8f5;
+  border-radius: 12px;
+  background: #fff;
+  color: #403359;
+  text-align: left;
+}
+
+.twin-modes button[aria-pressed="true"] {
+  border-color: #7051ed;
+  background: #f1ecff;
+  color: #4224a3;
+}
+
+.twin-modes button:focus-visible,
+.joint-tree button:focus-visible {
+  outline: 2px solid #5b39d2;
+  outline-offset: 2px;
+}
+
+.twin-modes button > svg {
+  flex-shrink: 0;
+}
+
+.twin-modes button span {
+  display: grid;
+  gap: 4px;
+}
+
+.twin-modes strong,
+.twin-canvas-heading h2,
+.joint-selected strong {
+  font-size: 15px;
+}
+
+.twin-modes small,
+.joint-selected small,
+.joint-range-limit {
+  color: #5b5173;
+  font-size: 12px;
+}
+
+/* 三维视口与关节面板同组布局。面板以窄屏同列的顺序呈现。 */
+.twin-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(240px, 25%);
+  grid-template-areas:
+    "modes modes joints"
+    "camera model joints";
+  gap: 12px;
+}
+
+.twin-canvas {
+  grid-area: model;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(288px, 1fr) auto;
+  min-width: 0;
+  min-height: 450px;
+  border: 1px solid #ded8ff;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at 55% 35%, #fff9, #e8e7ff88);
+  overflow: hidden;
+}
+
+.twin-canvas-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 15px 0;
+}
+
+.twin-canvas-heading h2 {
+  margin: 0;
+}
+
+.twin-canvas > .robot-scene {
+  min-height: 0;
+  height: 100%;
+}
+
+.scene-hint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 12px;
+  padding: 10px 15px;
+  background: #ffffffb8;
+  color: #574b70;
+  font-size: 12px;
+}
+
+.scene-hint strong {
+  color: #392770;
+}
+
+.joint-operation {
+  grid-area: joints;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.joint-tree {
+  display: grid;
+  gap: 3px;
+  max-height: 214px;
+  margin-top: 9px;
+  overflow: auto;
+}
+
+.joint-tree > button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 7px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  color: #4e4366;
+  font-size: 12px;
+}
+
+.joint-tree > button[aria-pressed="true"] {
+  background: #eee8ff;
+  color: #4124a0;
+}
+
+.joint-tree > button > svg {
+  flex-shrink: 0;
+}
+
+.joint-tree span {
+  flex: 1;
+}
+
+.joint-tree small {
+  white-space: nowrap;
+}
+
+.joint-adjustment {
+  display: grid;
+  gap: 9px;
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px solid #ece5f7;
+}
+
+.joint-selected,
+.joint-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.joint-value label {
+  color: #4c4164;
+  font-size: 13px;
+}
+
+.joint-angle-input {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.joint-angle-input input {
+  width: 82px;
+  min-height: 35px;
+  border: 1px solid #cfc3ea;
+  border-radius: 7px;
+  padding: 4px 7px;
+  background: #fff;
+  color: #34245a;
+  font: inherit;
+}
+
+.joint-adjustment input[type="range"] {
+  width: 100%;
+  accent-color: #6945df;
+}
+
+.joint-range-limit {
+  text-align: right;
+}
+
+.joint-submit {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.joint-submit > button {
+  justify-content: center;
+  flex: 1;
+  font-size: 12px;
+}
+
+.twin-camera {
+  grid-area: camera;
+  display: flex;
+  flex-direction: column;
+}
+
+.twin-camera .panel-heading h2 {
+  font-size: 15px;
+}
+
+.twin-readonly-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f7f3ff;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-dialog.twin-binding-dialog { width: min(100% - 32px, 480px); }
+.twin-binding-dialog p { margin: 0; line-height: 1.6; }
+.twin-binding-dialog footer { flex-wrap: wrap; }
+
+.twin-camera-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 17px;
+  color: #5b5173;
+  text-align: center;
+}
+
+.twin-camera-empty {
+  flex: 1;
+  min-height: 88px;
+  border: 1px dashed #d9cdec;
+  border-radius: 9px;
+  background: #f7f3ff;
+}
+
+.twin-camera-empty svg {
+  flex-shrink: 0;
+}
+
+.twin-camera-frame {
+  position: relative;
+  width: 100%;
+  margin-block: auto;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #241c31;
+}
+
+.twin-camera-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.twin-feedback {
+  margin-top: 12px;
+  padding: 10px 15px;
+  border: 1px solid #e5def4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.twin-feedback summary {
+  color: #493967;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.twin-feedback .line-chart {
+  height: auto;
+}
+
+.twin-feedback .line-chart canvas {
+  height: 160px;
+}
+
+.twin-feedback .chart-legend {
+  height: auto;
+  min-height: 24px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.twin-feedback-key {
+  margin: 8px 0 4px;
+  color: #5b5173;
+  font-size: 12px;
+}
+
+@media (max-width: 1090px) {
+  .twin-workspace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "modes modes"
+      "camera model"
+      "joints joints";
+  }
+  .twin-canvas {
+    min-height: 375px;
+  }
+}
+
+@media (max-width: 640px) {
+  .twin-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "modes"
+      "camera"
+      "model"
+      "joints";
+  }
+  .twin-canvas {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 520px) {
+  .twin-modes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .twin-modes button {
+    min-height: 54px;
+  }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Modular Robots USB camera
+
+[Service]
+WorkingDirectory=%h/Modular_robots_public/camara
+ExecStart=/bin/bash -ec 'source /opt/ros/humble/setup.bash && source install/setup.bash && exec ros2 launch ./manual_test/manual_test.launch.py'
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

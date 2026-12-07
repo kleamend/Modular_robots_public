@@ -1,0 +1,6 @@
+/**/yahboom_imu:
+  ros__parameters:
+    # 节点所属命名空间可在启动时指定，frame_id 保持传感器自身坐标系名称。
+    frame_id: imu_link
+    # 使用板件的协议波特率。串口路径由 launch 参数覆盖或自动识别。
+    baudrate: 115200

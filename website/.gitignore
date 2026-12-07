@@ -1,0 +1,9 @@
+.venv/
+.vision-venv/
+runtime/
+frontend/dist/
+frontend/node_modules/
+output/
+.playwright-cli/
+__pycache__/
+*.pyc

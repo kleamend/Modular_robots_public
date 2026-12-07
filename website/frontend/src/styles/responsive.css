@@ -1,0 +1,336 @@
+/* 断点按从宽到窄叠加。先收紧公共工作区，再在手机宽度收起侧边导航。 */
+@media (max-width: 1350px) {
+  .sidebar {
+    width: 220px;
+  }
+  .main-shell {
+    margin-left: 220px;
+  }
+  .sidebar nav a {
+    font-size: 17px;
+    padding: 0 17px;
+    gap: 17px;
+  }
+  .brand {
+    padding: 0 5px;
+    gap: 8px;
+  }
+  .brand-symbol {
+    width: 60px;
+    height: 60px;
+  }
+  .brand strong {
+    font-size: 31px;
+  }
+  .brand small {
+    font-size: 10px;
+    letter-spacing: 0.65px;
+  }
+  .topbar {
+    padding-left: 24px;
+    padding-right: 16px;
+    gap: 15px;
+  }
+  .topbar-context {
+    gap: 16px;
+  }
+  .header-field {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .header-field select,
+  .header-select {
+    font-size: 14px;
+    min-height: 35px;
+    padding: 6px 9px;
+  }
+  .header-field select {
+    min-width: 100px;
+  }
+  .topbar-actions {
+    gap: 19px;
+  }
+  .topbar-actions > button {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .topbar-actions .stop-button {
+    padding: 10px 13px;
+  }
+  .page-title h1,
+  .page-title h1:after {
+    font-size: 31px;
+  }
+  .page-title p {
+    font-size: 13px;
+  }
+  .panel-heading h2 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 1100px) {
+  .sidebar {
+    width: 190px;
+  }
+  .main-shell {
+    margin-left: 190px;
+  }
+  .brand {
+    gap: 6px;
+    padding: 0 5px;
+  }
+  .brand-symbol {
+    width: 50px;
+    height: 50px;
+  }
+  .brand strong {
+    font-size: 28px;
+  }
+  .brand small {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+  }
+  .sidebar nav a {
+    padding: 0 14px;
+    gap: 14px;
+    font-size: 15px;
+  }
+  .sidebar nav svg {
+    width: 23px;
+    height: 23px;
+  }
+  .topbar-context {
+    gap: 10px;
+  }
+  .header-field > span {
+    display: none;
+  }
+  .topbar-context > i {
+    display: none;
+  }
+  .topbar-actions {
+    gap: 16px;
+  }
+  .topbar-actions > button {
+    font-size: 12px;
+  }
+  .topbar-actions svg {
+    width: 18px;
+  }
+  .topbar-actions .stop-button {
+    padding: 10px;
+  }
+  .main-shell > main {
+    padding-inline: 18px;
+  }
+  .page-title h1,
+  .page-title h1:after {
+    font-size: 29px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .button {
+    font-size: 13px;
+    padding: 9px 13px;
+  }
+  .tab-button {
+    font-size: 15px;
+    padding: 10px 18px;
+  }
+}
+@media (max-width: 760px) {
+  .brand {
+    padding: 0 5px;
+    gap: 8px;
+  }
+  .brand-symbol {
+    width: 64px;
+    height: 64px;
+  }
+  .brand strong {
+    font-size: 32px;
+  }
+  .brand small {
+    font-size: 10px;
+  }
+  .sidebar {
+    width: 230px;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.2s;
+  }
+  .sidebar-open .sidebar {
+    visibility: visible;
+    transform: translateX(0);
+  }
+  .main-shell {
+    margin-left: 0;
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    border: 0;
+    border-radius: 0;
+    background: #20145877;
+  }
+  .sidebar nav a {
+    font-size: 18px;
+    height: 50px;
+  }
+  .sidebar-footer {
+    margin-top: auto;
+  }
+  .topbar .mobile-menu {
+    display: flex;
+    color: white;
+  }
+  .topbar {
+    height: 61px;
+    padding: 0 13px;
+    gap: 9px;
+  }
+  .topbar-context {
+    gap: 7px;
+  }
+  .header-field {
+    gap: 0;
+  }
+  .header-field-profile {
+    display: none;
+  }
+  .header-field select,
+  .header-select {
+    min-height: 32px;
+    font-size: 12px;
+    padding: 5px 7px;
+    border-radius: 8px;
+  }
+  .header-field select {
+    min-width: 94px;
+    max-width: 106px;
+  }
+  .header-select {
+    gap: 5px;
+  }
+  .header-project-field {
+    gap: 6px;
+  }
+  .header-create-project,
+  .header-open-project {
+    min-height: 44px;
+  }
+  .topbar-actions {
+    gap: 12px;
+  }
+  .topbar-actions > button > span {
+    display: none;
+  }
+  .topbar-actions > button + button:before {
+    left: -7px;
+  }
+  .topbar-actions .stop-button {
+    font-size: 10px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .topbar-actions svg {
+    width: 17px;
+    height: 17px;
+  }
+  .topbar-context > i {
+    display: none;
+  }
+  .main-shell > main {
+    padding: 16px 14px 20px;
+    min-height: calc(100vh - 61px);
+  }
+  .page-title {
+    margin-bottom: 12px;
+  }
+  .panel {
+    padding: 13px;
+    border-radius: 12px;
+  }
+  .panel-heading {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .panel-heading h2 {
+    font-size: 17px;
+  }
+  .button {
+    font-size: 13px;
+    min-height: 40px;
+    padding: 9px 12px;
+  }
+  .tabs {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-button {
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    min-height: 42px;
+  }
+  .tab-button.active {
+    border-bottom-width: 2px;
+  }
+  .field input,
+  .field select {
+    font-size: 14px;
+  }
+  .toast {
+    right: 14px;
+    max-width: calc(100vw - 28px);
+  }
+  .stop-banner {
+    margin-inline: 14px;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .sheet {
+    width: 390px;
+  }
+  .main-shell:before {
+    right: 0;
+    width: 650px;
+    height: 650px;
+  }
+  .main-shell:after {
+    opacity: 0.4;
+    right: 5px;
+  }
+  .line-chart {
+    height: 200px;
+  }
+  .chart-legend {
+    font-size: 10px;
+    gap: 12px;
+  }
+  .robot-thumbnail {
+    width: 75px;
+    height: 60px;
+  }
+}
+@media (max-width: 460px) {
+  .header-create-project {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .header-create-project span {
+    display: none;
+  }
+}
+/* 浏览器请求减少动态效果时，缩短全站过渡与动画。 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

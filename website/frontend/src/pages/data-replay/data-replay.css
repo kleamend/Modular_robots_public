@@ -1,0 +1,903 @@
+/* 并排区域承载会话列表、两路预览和当前片段信息。时间轴另起一块，随上方实际高度向下排布。 */
+.replay-workspace {
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr) 250px;
+  gap: 13px;
+  min-height: 490px;
+}
+.replay-session-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 13px 10px;
+}
+.replay-session-panel .panel-heading h2 {
+  font-size: 17px;
+}
+.session-total {
+  font-size: 12px;
+  color: #706690;
+}
+.session-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.session-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  padding: 8px 4px;
+  border: 1px solid #d8d1ff;
+  border-radius: 9px;
+  background: #ffffff44;
+}
+.session-tabs button.selected {
+  background: #5834ff;
+  color: white;
+  box-shadow: 0 0 0 2px #b6a9ff55;
+}
+.session-filter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  padding: 17px 9px;
+  color: #625884;
+}
+.session-filter span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.replay-sessions {
+  /* 列表自行滚动。历史记录增长时，右侧预览和下方时间轴可继续使用。 */
+  min-height: 0;
+  max-height: 340px;
+  overflow: auto;
+}
+.replay-session {
+  padding: 12px 7px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  margin-bottom: 7px;
+}
+.replay-session.selected {
+  border-color: #7354ff;
+  background: #e4dfff88;
+}
+.replay-session .robot-thumbnail {
+  width: 50px;
+  height: 58px;
+  border-radius: 7px;
+}
+.replay-thumbnail {
+  background: radial-gradient(at 50% 38%, #faf8ff, #ded7f5);
+}
+.replay-thumbnail img {
+  padding: 2px;
+}
+.replay-thumbnail--empty {
+  color: #706690;
+  background: #eeebf7;
+  border: 1px solid #d9d1ef;
+}
+.replay-session > button {
+  background: none;
+  border: 0;
+  flex: 1;
+  text-align: left;
+  padding: 0;
+  min-width: 0;
+}
+.replay-session strong {
+  display: block;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.replay-session small {
+  display: block;
+  font-size: 10px;
+  color: #72678c;
+  margin-top: 7px;
+}
+.replay-session button > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  margin-top: 7px;
+  color: #807598;
+}
+.replay-session > input {
+  height: 14px;
+  width: 14px;
+  flex-shrink: 0;
+  margin: 0;
+}
+.replay-center {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.replay-actionbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  min-height: 57px;
+  padding: 9px 12px;
+  border: 1px solid #d7d0ff;
+  border-radius: 13px;
+  background: #ffffff66;
+  box-shadow: 0 3px 10px #3025ce07;
+}
+.replay-actionbar .button {
+  font-size: 12px;
+  min-height: 35px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  gap: 7px;
+}
+.replay-actionbar > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  padding-left: 10px;
+  border-left: 1px solid #cbc3ef;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.replay-actionbar .pill {
+  font-size: 10px;
+  padding: 4px 8px;
+}
+.dual-replay {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+.replay-view-panel {
+  padding: 10px 7px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.replay-view-panel .panel-heading {
+  border: 0;
+  padding: 3px 3px 10px;
+  gap: 5px;
+  margin-bottom: 0;
+  min-height: 37px;
+}
+.replay-view-panel .panel-heading h2 {
+  font-size: 13px;
+  gap: 7px;
+  white-space: nowrap;
+}
+.replay-view-panel .pill {
+  font-size: 8px;
+  padding: 3px 5px;
+}
+.replay-view-note {
+  font-size: 9px;
+  color: #8d81a6;
+  white-space: nowrap;
+}
+.replay-video,
+.replay-robot {
+  /* 图像与画布填满同高的预览区域，时间戳叠在这块区域的左上角。 */
+  flex: 1;
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  background: radial-gradient(#ffffff88, #dedaff44);
+  min-height: 0;
+}
+.replay-video > img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: 54%;
+}
+.replay-video > span,
+.replay-view-time {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 5px 10px;
+  border-radius: 15px;
+  background: #29273799;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+}
+.replay-video > small {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: #29273788;
+  color: white;
+  padding: 4px 7px;
+  border-radius: 6px;
+  font-size: 9px;
+}
+.video-progress {
+  display: flex;
+  padding: 8px 2px 3px;
+}
+.video-progress input {
+  width: 100%;
+  height: 5px;
+  margin: 0;
+}
+.video-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 0;
+  color: #1e107b;
+}
+.video-controls > button {
+  background: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  border: 0;
+  color: #4222e8;
+}
+.video-controls > span {
+  font-size: 9px;
+  white-space: nowrap;
+}
+.video-controls select {
+  border-radius: 14px;
+  padding: 2px 5px;
+  font-size: 10px;
+  min-width: 49px;
+  margin-left: auto;
+}
+.video-controls .pill {
+  font-size: 8px;
+  margin-left: auto;
+  padding: 3px 5px;
+}
+.video-controls > svg {
+  width: 14px;
+  height: 14px;
+}
+.replay-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.replay-details .panel {
+  padding: 11px 12px;
+}
+.replay-details .panel-heading {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.replay-details .panel-heading h2 {
+  font-size: 15px;
+}
+.clip-summary {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.clip-summary .robot-thumbnail {
+  width: 48px;
+  height: 43px;
+  border-radius: 6px;
+}
+.clip-summary strong {
+  font-size: 11px;
+  line-height: 1.7;
+}
+.replay-details dl {
+  display: grid;
+  gap: 8px;
+  font-size: 10px;
+}
+.replay-details dl > div {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 6px;
+}
+.clip-summary + dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.clip-summary + dl > div {
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px;
+}
+.replay-details dd {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.anomaly-list > button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff0e7;
+  border: 0;
+  border-radius: 7px;
+  color: #df530b;
+  padding: 6px;
+  font-size: 9px;
+  width: 100%;
+  margin-top: 6px;
+}
+.anomaly-list p {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #7a7297;
+  padding: 6px 0;
+}
+.anomaly-list p svg {
+  color: #16a91b;
+  flex-shrink: 0;
+}
+.replay-datasets {
+  display: grid;
+  gap: 10px;
+}
+.replay-datasets > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+}
+.replay-datasets b {
+  margin-left: auto;
+  font-size: 10px;
+  color: #81719e;
+}
+.replay-datasets p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #8b7fa3;
+}
+.timeline-panel {
+  margin-top: 14px;
+  padding: 10px 15px;
+}
+.timeline-panel .panel-heading {
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  margin-bottom: 0;
+  min-height: 30px;
+}
+.timeline-panel .panel-heading h2 {
+  font-size: 18px;
+}
+.timeline-options {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 11px;
+}
+.timeline-options label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.timeline-options input {
+  height: 15px;
+  width: 15px;
+}
+.timeline-transport {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  border-bottom: 1px solid #d3ccf2;
+  padding: 3px 6px;
+}
+.timeline-transport > strong {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.timeline-transport small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #7f729a;
+}
+.timeline-transport > div {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+.timeline-transport button {
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  color: #2312a5;
+  padding: 3px;
+}
+.timeline-transport > div > button:nth-child(2) {
+  color: white;
+  background: #5832ff;
+  border-radius: 20px;
+  padding: 4px 14px;
+}
+.timeline-transport > input {
+  flex: 1;
+  height: 5px;
+  min-width: 0;
+}
+.timeline-tracks {
+  --timeline-label-width: 195px;
+  --timeline-readout-width: 70px;
+  /* LineChart 的紧凑模式两端各留 4px，刻度、游标、异常标记与图表使用同一横向范围。 */
+  --timeline-inset: 4px;
+  --timeline-axis-right: calc(var(--timeline-readout-width) + var(--timeline-inset));
+  --timeline-row-border: 1px solid #d6cff3;
+  display: grid;
+  grid-template-columns: var(--timeline-label-width) minmax(0, 1fr);
+  grid-auto-rows: auto;
+  align-items: center;
+  position: relative;
+}
+.timeline-scale {
+  grid-column: 2;
+  border-bottom: var(--timeline-row-border);
+}
+.timeline-scale-axis,
+.anomaly-track-axis {
+  position: relative;
+  margin-inline: var(--timeline-inset) var(--timeline-axis-right);
+  height: 28px;
+}
+.timeline-scale-axis > span {
+  position: absolute;
+  top: 5px;
+  white-space: nowrap;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: #625884;
+  transform: translateX(-50%);
+}
+.timeline-scale-axis > span:first-child {
+  transform: none;
+}
+.timeline-scale-axis > span:last-child:not(:first-child) {
+  transform: translateX(-100%);
+}
+.timeline-playhead {
+  /* 游标跨行绘制。左边额外越过轨道标题列，右边留出角度读数。 */
+  position: absolute;
+  inset: 22px var(--timeline-axis-right) 0 calc(var(--timeline-label-width) + var(--timeline-inset));
+  z-index: 1;
+  pointer-events: none;
+}
+.timeline-playhead > i {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px solid #6645f5;
+}
+.timeline-playhead > i::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 7px;
+  height: 5px;
+  border-radius: 2px;
+  background: #6645f5;
+}
+.track-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 650;
+  align-self: stretch;
+  padding: 8px 7px;
+  border-right: var(--timeline-row-border);
+  border-bottom: var(--timeline-row-border);
+}
+.track-name > svg {
+  color: #5032d6;
+  flex-shrink: 0;
+}
+.track-name select {
+  width: 76px;
+  min-width: 0;
+  font-size: 10px;
+  padding: 2px 4px;
+  margin-left: auto;
+}
+.timeline-frames {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 62px;
+  gap: 8px;
+  border-bottom: var(--timeline-row-border);
+  padding: 7px var(--timeline-axis-right) 7px var(--timeline-inset);
+}
+.timeline-frames > button {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 84px;
+  min-width: 0;
+  max-width: 100px;
+  height: 44px;
+  padding: 0 3px;
+  border-radius: 6px;
+  border: 1px solid #d6cff3;
+  overflow: hidden;
+  background: #f0ecfb;
+  color: #35246f;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.timeline-frames > button.current {
+  border-color: #7147ff;
+  background: #e8e0ff;
+}
+.timeline-frames > button:has(img) {
+  padding: 0;
+}
+.timeline-empty {
+  font-size: 11px;
+  color: #706690;
+}
+.timeline-frames img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.event-track {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  border-bottom: var(--timeline-row-border);
+  padding-left: 8%;
+}
+.event-track > span {
+  padding: 2px 45px;
+  font-size: 10px;
+  border-radius: 5px;
+  background: #c1eab3;
+  color: #1a541a;
+  font-weight: 600;
+}
+.angle-track {
+  height: 43px;
+  border-bottom: var(--timeline-row-border);
+  position: relative;
+  padding-right: var(--timeline-readout-width);
+  background: linear-gradient(#ffeadc1a, transparent);
+}
+.angle-track .compact-chart {
+  height: 100%;
+}
+.angle-track .compact-chart canvas {
+  height: 100%;
+}
+.angle-track output {
+  position: absolute;
+  right: 3px;
+  top: 7px;
+  padding: 5px 9px;
+  border: 1px solid #e5bc9d;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #f36c14;
+  background: #fff6ef;
+}
+.angle-track--feedback output {
+  color: #4230e3;
+  border-color: #c7baff;
+  background: #f1edff;
+}
+.anomaly-track {
+  min-height: 26px;
+}
+.anomaly-track-axis > i {
+  position: absolute;
+  top: 4px;
+  display: flex;
+  color: #ff6514;
+  font-style: normal;
+  transform: translateX(-50%);
+}
+@media (max-width: 1400px) {
+  .replay-workspace {
+    grid-template-columns: 220px minmax(0, 1fr) 220px;
+    gap: 10px;
+  }
+  .replay-actionbar {
+    padding: 8px;
+    gap: 7px;
+  }
+  .replay-actionbar .button {
+    font-size: 10px;
+    padding: 7px 8px;
+    gap: 5px;
+  }
+  .replay-actionbar .pill {
+    display: none;
+  }
+  .replay-view-panel .panel-heading h2 {
+    font-size: 11px;
+  }
+  .replay-view-panel .panel-heading h2 svg {
+    width: 16px;
+  }
+  .replay-view-note {
+    display: none;
+  }
+  .replay-view-panel .pill {
+    font-size: 7px;
+  }
+  .video-controls {
+    gap: 6px;
+  }
+  .video-controls > span {
+    font-size: 8px;
+  }
+  .video-controls .pill {
+    display: none;
+  }
+  .video-controls select {
+    font-size: 9px;
+  }
+  .replay-session .robot-thumbnail {
+    width: 42px;
+  }
+  .replay-session {
+    gap: 7px;
+    padding: 10px 5px;
+  }
+  .replay-session strong {
+    font-size: 11px;
+  }
+  .replay-session small,
+  .replay-session button > span {
+    font-size: 9px;
+  }
+  .session-tabs button {
+    font-size: 10px;
+  }
+  .replay-details .panel-heading h2 {
+    font-size: 14px;
+  }
+  .timeline-tracks {
+    --timeline-label-width: 170px;
+  }
+}
+@media (max-width: 1150px) {
+  /* 中等宽度先把片段详情放到下一行，给相机和三维预览留出可用宽度。 */
+  .replay-workspace {
+    grid-template-columns: 195px minmax(0, 1fr);
+    min-height: 0;
+  }
+  .replay-details {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+  .replay-session-panel,
+  .replay-center {
+    min-height: 475px;
+  }
+  .replay-session .robot-thumbnail {
+    display: none;
+  }
+  .replay-view-panel .panel-heading h2 {
+    font-size: 12px;
+  }
+  .replay-view-panel .pill {
+    font-size: 8px;
+  }
+}
+@media (max-width: 760px) {
+  /* 手机按会话、相机、三维、详情顺序纵向显示，时间轴的读数栏同步缩窄。 */
+  .replay-workspace {
+    grid-template-columns: 1fr;
+  }
+  .replay-session-panel {
+    min-height: 0;
+    max-height: 365px;
+  }
+  .replay-sessions {
+    max-height: 220px;
+  }
+  .replay-session .robot-thumbnail {
+    display: flex;
+    width: 50px;
+  }
+  .replay-session strong {
+    font-size: 12px;
+  }
+  .replay-session small {
+    font-size: 10px;
+  }
+  .session-filter {
+    padding: 10px;
+  }
+  .session-tabs {
+    gap: 7px;
+  }
+  .session-tabs button {
+    font-size: 11px;
+  }
+  .replay-center {
+    min-height: 0;
+  }
+  .replay-actionbar .button {
+    font-size: 10px;
+    padding: 7px;
+    gap: 5px;
+  }
+  .replay-actionbar > span {
+    font-size: 10px;
+    padding-left: 5px;
+  }
+  .replay-actionbar {
+    gap: 5px;
+  }
+  .dual-replay {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .replay-video,
+  .replay-robot {
+    flex: none;
+    aspect-ratio: 16 / 9;
+    min-height: 190px;
+  }
+  .replay-view-panel {
+    padding: 9px 5px;
+  }
+  .replay-view-panel .panel-heading h2 {
+    font-size: 10px;
+    gap: 4px;
+  }
+  .replay-view-panel .pill {
+    display: none;
+  }
+  .video-controls > span {
+    font-size: 7px;
+  }
+  .video-controls select {
+    font-size: 8px;
+    min-width: 40px;
+    padding: 2px;
+  }
+  .video-controls > svg {
+    display: none;
+  }
+  .replay-video > span,
+  .replay-view-time {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+  .replay-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .replay-details > .panel:first-child {
+    grid-column: 1/-1;
+  }
+  .replay-details dl {
+    font-size: 11px;
+  }
+  .clip-summary .robot-thumbnail {
+    width: 55px;
+    height: 50px;
+  }
+  .clip-summary strong {
+    font-size: 14px;
+  }
+  .timeline-panel {
+    padding: 10px;
+  }
+  .timeline-panel .panel-heading h2 {
+    font-size: 16px;
+  }
+  .timeline-options {
+    gap: 8px;
+    font-size: 9px;
+  }
+  .timeline-options input {
+    width: 12px;
+    height: 12px;
+  }
+  .timeline-transport {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .timeline-transport > strong {
+    font-size: 16px;
+  }
+  .timeline-transport > div {
+    gap: 20px;
+    margin-left: auto;
+  }
+  .timeline-transport > input {
+    flex-basis: 100%;
+    margin-bottom: 8px;
+  }
+  .timeline-tracks {
+    --timeline-label-width: 89px;
+    --timeline-readout-width: 44px;
+  }
+  .timeline-scale-axis > span:nth-child(even) {
+    display: none;
+  }
+  .track-name {
+    font-size: 10px;
+    gap: 4px;
+    padding: 8px 2px;
+    flex-wrap: wrap;
+  }
+  .track-name > svg {
+    width: 14px;
+  }
+  .track-name select {
+    width: 70px;
+    font-size: 9px;
+    margin: 0;
+  }
+  .timeline-frames {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+    gap: 5px;
+  }
+  .timeline-frames > button {
+    height: 34px;
+    font-size: 9px;
+  }
+  .angle-track {
+    height: 39px;
+  }
+  .angle-track output {
+    font-size: 9px;
+    padding: 4px;
+    right: 0;
+  }
+  .event-track > span {
+    padding: 2px 10px;
+    font-size: 8px;
+  }
+  .anomaly-track {
+    height: 24px;
+  }
+}
+.replay-video-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 8px;
+  padding: 12px;
+  color: #fff;
+  background: #302642;
+}

@@ -1,0 +1,5 @@
+fastapi==0.162.5
+starlette==1.7.0
+pydantic==2.14.3
+uvicorn[standard]==0.54.0
+numpy>=1.24,<3
